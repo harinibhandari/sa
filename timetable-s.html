@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class Timetable</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f3e5f5;
+            color: #4018b8;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background-color: #ede7f6;
+        }
+        th, td {
+            border: 1px solid #6a2ddc;
+            text-align: center;
+            padding: 8px;
+        }
+        th {
+            background-color: #2a0569;
+            color: #f0e374;
+        }
+        .header {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .header div {
+            font-size: 16px;
+            margin: 5px 0;
+        }
+        a {
+            color: #4f0cc4;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <center>
+    <div class="header">
+        <div><strong>Department:</strong> CSE (Data Science)</div>
+        <div><strong>Semester:</strong> V</div>
+        <div><strong>Academic Year:</strong> August 2024 (ODD Semester)</div>
+        <div><strong>Room No:</strong> E-305</div>
+        <div><strong>Class Coordinator:</strong> Prof. Shalini I S</div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Day</th>
+                <th>1 (9:00 - 10:00)</th>
+                <th>2 (10:00 - 11:00)</th>
+                <th>3 (11:00 - 11:15)</th>
+                <th>4 (11:15 - 12:15)</th>
+                <th>5 (12:15 - 1:15)</th>
+                <th>6 (1:15 - 2:30)</th>
+                <th>7 (2:30 - 3:20)</th>
+                <th>8 (3:20 - 4:10)</th>
+                <th>9 (4:10 - 5:00)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Monday</td>
+                <td>SEPM</td>
+                <td>CN</td>
+                <td rowspan="6">BREAK</td>
+                <td>EVS</td>
+                <td>DWH</td>
+                <td rowspan="6">LUNCH</td>
+                <td>TOC Tutorials</td>
+                <td>Mini Project</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>Tuesday</td>
+                <td>TOC</td>
+                <td>RM & IPR</td>
+                <td>DWH</td>
+                <td>EVS</td>
+                <td>CN Lab</td>
+                <td>Data Visualization Lab</td>
+                <td>Mini Project</td>
+            </tr>
+            <tr>
+                <td>Wednesday</td>
+                <td>CN</td>
+                <td>SEPM</td>
+                <td>TOC</td>
+                <td>CN</td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>Thursday</td>
+                <td>DWH</td>
+                <td>SEPM</td>
+                <td>TOC</td>
+                <td>CN</td>
+                <td>RM & IPR</td>
+                <td>Add-on Course</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>Friday</td>
+                <td>SEPM</td>
+                <td>TOC</td>
+                <td>RM & IPR</td>
+                <td>Add-on Course</td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>Saturday</td>
+                <td>YOGA</td>
+                <td>NSS</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Allocation of Subjects</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Subject Code</th>
+                <th>Subject Name</th>
+                <th>Faculty Name</th>
+                
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>BCD501</td>
+                <td>Software Engineering & Project Management (SEPM)</td>
+                <td>Dr. Adarsh M J</td>
+              
+            </tr>
+            <tr>
+                <td>BCD502</td>
+                <td>Computer Network (CN)</td>
+                <td>Prof. Harshitha H D</td>
+        
+            </tr>
+            <tr>
+                <td>BCD503</td>
+                <td>Theory of Computation (TOC)</td>
+                <td>Prof. Shalini I S</td>
+            </tr>                
+            <tr>
+                <td>BAIL504</td>
+                <td>Data Visualization Lab</td>
+                <td>Dr. Adarsh M J</td> 
+                
+            </tr>
+            <tr>
+                <td>BCD515B</td>
+                <td>Data Warehousing (DWH)</td>
+                <td>Prof. Gagana Deepa J</td>
+              
+            </tr>
+            <tr>
+                <td>BCD586</td>
+                <td>Mini Project</td>
+                <td>Prof. Shilpa K V</td>
+              
+            </tr>
+            <tr>
+                <td>BRMK557</td>
+                <td>Research Methodology and IPR (RM & IPR)</td>
+                <td>Prof. Vinay Kumar C V</td>
+           
+            </tr>
+            <tr>
+                <td>BESK508</td>
+                <td>Environmental Studies (EVS)</td>
+                <td>Prof. Shruthi C G</td>
+          
+            </tr>
+            <tr>
+                <td>-</td>
+                <td>Add-on Course</td>
+                <td>Prof. Shilpa K V</td>
+            
+            </tr>
+        </tbody>
+    </table><br><br><br>
+    <a href="student-dashboard.html">Back To Student Dashboard</a>
+    </center>
+</body>
+</html>

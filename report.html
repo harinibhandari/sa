@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate Attendance Report</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        form {
+            max-width: 400px;
+            margin: auto;
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h1>Generate Attendance Report</h1>
+    <form id="reportForm">
+        <label for="subject">Select Subject:</label>
+        <select id="subject" name="subject" required>
+            <option value="">-- Select Subject --</option>
+            <option value="BCD501">Software Engineering & Project Management (SEPM)</option>
+            <option value="BCD502">Computer Network (CN)</option>
+            <option value="BCD503">Theory of Computation (TOC)</option>
+            <option value="BCD504">Data Visualization Lab</option>
+            <option value="BCD515B">Data Warehousing (DWH)</option>
+            <option value="BCD586">Mini Project</option>
+        </select>
+
+        <label for="start-date">Start Date:</label>
+        <input type="date" id="start-date" name="start_date" required>
+
+        <label for="end-date">End Date:</label>
+        <input type="date" id="end-date" name="end_date" required>
+
+        <button type="button" id="generateReport">Generate Report</button>
+    </form>
+
+    <script>
+        // Sample attendance data
+        const attendanceData = [
+            { Date: "2024-12-01", USN: "4AI22CD023", Name: "Harini Bhandari", Subject: "BCD501", Attendance: "Present" },
+            { Date: "2024-12-01", USN: "4AI22CD024", Name: "Student Two", Subject: "BCD501", Attendance: "Absent" },
+            { Date: "2024-12-02", USN: "4AI22CD023", Name: "Harini Bhandari", Subject: "BCD502", Attendance: "Present" },
+            // Add more sample data as needed
+        ];
+
+        // Generate CSV function
+        function generateCSV(data) {
+            const headers = Object.keys(data[0]).join(",");
+            const rows = data.map(row => Object.values(row).join(","));
+            return [headers, ...rows].join("\n");
+        }
+
+        // Download CSV function
+        function downloadCSV(csv, filename) {
+            const blob = new Blob([csv], { type: "text/csv" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        // Handle form submission
+        document.getElementById("generateReport").addEventListener("click", () => {
+            const subject = document.getElementById("subject").value;
+            const startDate = document.getElementById("start-date").value;
+            const endDate = document.getElementById("end-date").value;
+
+            if (!subject || !startDate || !endDate) {
+                alert("Please fill in all fields.");
+                return;
+            }
+
+            // Filter data based on subject and date range
+            const filteredData = attendanceData.filter(row => 
+                row.Subject === subject && row.Date >= startDate && row.Date <= endDate
+            );
+
+            if (filteredData.length === 0) {
+                alert("No data found for the selected criteria.");
+                return;
+            }
+
+            // Generate CSV and trigger download
+            const csv = generateCSV(filteredData);
+            downloadCSV(csv, "attendance_report.csv");
+        });
+    </script>
+</body>
+</html>

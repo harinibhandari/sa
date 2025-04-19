@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <style>
+        body {
+            height: 100vh; /* Use full viewport height */
+            width: 100vw; /* Use full viewport width */
+            background-image: url(WhatsApp\ Image\ 2024-12-12\ at\ 18.06.10_20fc5797.jpg);
+            background-position: center;
+            background-size: cover;
+            background-color: #8cb5cf;
+            font-family: Arial, sans-serif;
+            display: flex; /* Use flexbox for centering */
+            justify-content: center;
+            align-items: center;
+            margin: 0; /* Remove default margin */
+        }
+
+        form {
+            background-color: rgba(255, 255, 255, 0.8); /* Semi-transparent background */
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 300px;
+            max-width: 100%;
+            opacity: 0; /* Start with the form hidden */
+            transition: opacity 0.3s ease; /* Smooth transition for opacity */
+        }
+
+        body:hover form {
+            opacity: 1; /* Show form on body hover */
+        }
+
+        h1 {
+            text-align: center;
+            color: #FFFFFF;
+            margin-bottom: 20px; /* Add some space below the heading */
+        }
+
+        label {
+            color: #3674D6;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #3674D6;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: #3674D6;
+            color: #FFFFFF;
+            border: none;
+            padding: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        button:hover {
+            background-color: #2B5DCD;
+        }
+    </style>
+</head>
+
+<body>
+
+    <form id="loginForm">
+        <h1 style="font-family: cardo; color: black;">Login</h1> <!-- Moved the h1 tag here -->
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required><br>
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required><br>
+
+        <label for="role">Role:</label>
+        <select id="role" name="role" required>
+            <option value="student">Student</option>
+            <option value="teacher">Teacher</option>
+        </select><br>
+
+        <button type="submit">Login</button>
+    </form>
+    <script src="login.js"></script>
+</body>
+
+</html>

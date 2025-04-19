@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment Management</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-image: url(assignment.jpg);
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+        
+        }
+        .gradient-text {
+        font-size: 2em; /* Adjust size as needed */
+        font-weight: bold; /* Optional */
+        background: linear-gradient(to right, #010101, #553fa3,gold); /* Define your gradient colors */
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+        form {
+            max-width: 400px;
+            margin: auto;
+            background-color: rgba(202, 178, 226, 0.219);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        input, select, button, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        h1 {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <center>
+        <h2  class="gradient-text">Assignment Management</h2>
+    <br><br>
+    <form id="assignmentForm">
+        <label for="subject">Select Subject Code:</label>
+        <select id="subject" name="subject" required>
+            <!-- Subject options will be populated dynamically -->
+        </select>
+
+        <label for="question">Add Question:</label>
+        <textarea id="question" name="question" rows="4" required></textarea>
+
+        <label for="submissionDate">Date of Submission:</label>
+        <input type="date" id="submissionDate" name="submissionDate" required>
+
+        <button type="button" id="submitAssignment">Submit</button>
+    </form>
+
+    <script src="assignment.js"></script><br><br>
+    <br>
+    <center>  <a href="teacher-dashboard.html">Back To Dashboard</a></center>
+</center>
+</body>
+</html>

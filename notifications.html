@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>  
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Send Attendance Notifications</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            height: 100vh;
+            overflow: hidden; /* Prevent scrolling */
+            position: relative; /* To position the video */
+        }
+        .video-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden; /* Hide overflow */
+        }
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Cover the entire container */
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 0; /* Ensure video stays at the back */
+        }
+        .video-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%; a {
+            text-decoration: none;
+            color: blue;
+            position: fixed; /* Fixed position to stay at the bottom */
+            bottom: 20px; /* Distance from the bottom */
+            left: 50%; /* Center horizontally */
+            transform: translateX(-50%); /* Adjust for centering */
+            z-index: 1; /* Ensure it stays above video */
+        }
+            height: 120px;
+            transform: translate(-50%, -50%);
+            background-color: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 35px 20px;
+            border-radius: 10px;
+            text-align: center;
+            z-index: 1; /* Ensures it stays above video */
+        }
+        .overlay-text {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        #notificationArea {
+            text-align: center;
+            margin-top: 10px;
+            position: relative; /* To position it above the video */
+            z-index: 1; /* Ensure it stays above video */
+        }
+     
+        a {
+            text-decoration: none;
+            color: blue;
+            position: fixed; /* Fixed position to stay at the bottom */
+            bottom: 20px; /* Distance from the bottom */
+            left: 50%; /* Center horizontally */
+            transform: translateX(-50%); /* Adjust for centering */
+            z-index: 1; /* Ensure it stays above video */
+        }
+    </style>
+</head>
+<body>
+    <!-- Video Section -->
+    <div class="video-container">
+        <video autoplay loop muted>
+            <source src="12283369-uhd_3840_2160_25fps.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="video-overlay">
+            <div id="notificationArea">
+            <div class="overlay-text">Attendance Notification System</div><br><br>
+            <label for="percentage">Enter Attendance Percentage Threshold (1-100):</label>
+            <input type="number" id="percentage" min="1" max="100" placeholder="e.g., 85">
+            <br><br>
+            <button onclick="sendNotifications()" style="background-color: rgb(255, 255, 255); color: rgb(0, 0, 0);">Send Notifications</button>
+            </div>      
+        </div>
+    </div>
+    <div id="studentDetails" style="display: none;">
+        <h3>Students with Low Attendance</h3>
+        <ul id="studentList"></ul>
+    </div>
+    
+     <center><a href="teacher-dashboard.html">Back To Teacher Dashboard</a></center>
+    
+
+    
+     <script src="notifications.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mark Attendance</title>
+    <style>
+        body{
+            background-color: rgba(181, 156, 205, 0.614);
+        }
+        .container{
+     
+            height: 200px;
+            width: 500px;
+            padding: 20px;
+        }
+
+        a{
+            font-size: 15px;
+        }
+    </style>
+</head>
+<body>
+    <center>
+    <h1>Mark Attendance</h1><br><br>
+    <div class="container">
+        <div class="form-group">
+            <label for="calendar">Select Date:</label>
+            <input type="date" id="calendar">
+        </div><br><br>
+        <div class="form-group">
+            <label for="subjectCode">Select Subject Code:</label>
+            <select id="subjectCode">
+                <!-- Subject codes will be dynamically populated -->
+            </select>
+        </div><br><br>
+        
+        <button onclick="loadStudents()">Load Students</button><br><br>
+        <table id="studentsTable">
+            <thead>
+                <tr>
+                    <th>Student Details</th>
+                    <th>Attendance</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Students will be dynamically populated -->
+            </tbody>
+        </table>
+    </div>
+    <script src="attendance.js"></script>
+    <br><br>
+    <br><br><br><br><br><br><br><br><br><br>
+    
+    <a href="teacher-dashboard.html">Back To Dashboard</a>
+
+</center>
+</body>
+</html>

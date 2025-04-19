@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mark Attendance</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .attendance-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 20px;
+        }
+        #calendar {
+            margin-bottom: 20px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            text-align: left;
+            padding: 10px;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        button {
+            padding: 5px 10px;
+            cursor: pointer;
+            border: none;
+            border-radius: 4px;
+        }
+        button.present {
+            background-color: #4CAF50;
+            color: white;
+        }
+        button.absent {
+            background-color: #f44336;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <h1>Student Attendance</h1>
+
+    <div class="attendance-container">
+        <!-- Calendar for selecting a date -->
+        <label for="calendar">Select Date:</label>
+        <input type="date" id="calendar">
+
+        <button id="viewStudentsBtn" onclick="viewStudents()">View Students</button>
+        <table id="studentsTable">
+            <!-- Table rows will be dynamically populated -->
+        </table>
+    </div>
+
+    <script src="attendance.js"></script>
+</body>
+</html>

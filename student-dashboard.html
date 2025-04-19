@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vertical Navigation Bar with Icons</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="sidebar">
+        <ul>
+            <li><a href="student-attendance.html"><i class="fas fa-tasks"></i><span class="link-text">Attendance</span></a></li>
+            <li><a href="timetable-s.html"><i class="fas fa-calendar-alt"></i><span class="link-text">Timetable</span></a></li>
+            <li><a href="student-profile.html"><i class="fas fa-user"></i><span class="link-text">Profile</span></a></li>
+            <li><a href="#"><i class="fas fa-file-alt"></i><span class="link-text">Assignments</span></a></li>
+            <li><a href="index.html"><i class="fas fa-sign-out-alt"></i><span class="link-text">Logout</span></a></li>
+        </ul>
+    </div>
+    <center>
+        <h2 class="gradient-text">Welcome, Student!</h2>
+        <p style="color: rgb(68, 9, 185);">View your attendance, and assignments here.</p>
+    </center>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
+
+<style>
+    .gradient-text {
+        font-size: 2em; /* Adjust size as needed */
+        font-weight: bold; /* Optional */
+        background: linear-gradient(to right, #010101, #553fa3,gold); /* Define your gradient colors */
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    body {
+        height: 100vh; /* Ensure body takes full height */
+        margin: 0; /* Remove default margin */
+        font-family: cardo;
+        font-size: 20px;
+        background-image: url(pexels-pavel-danilyuk-8423046.jpg);
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat; /* Prevent repeating the background image */
+    }
+
+    /* Basic styling for the sidebar */
+    .sidebar {
+        width: 60px;
+        height: 100vh;
+        background-color: #28003d;
+        color: white;
+        position: fixed;
+        left: 0;
+        top: 0;
+        transition: width 0.3s ease;
+        overflow-x: hidden;
+    }
+
+    .sidebar ul {
+        list-style-type: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .sidebar ul li {
+        padding: 15px;
+        border-bottom: 1px solid #444;
+        text-align: center;
+        transition: all 0.3s ease;
+    }
+
+    .sidebar ul li a {
+        color: rgb(230, 203, 52);
+        text-decoration: none;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px; /* Space between icon and text */
+        width: 100%;
+        padding: 30px 8px;
+        transition: all 0.3s ease;
+    }
+
+    .sidebar ul li a i {
+        font-size: 24px;
+    }
+
+    .sidebar ul li a .link-text {
+        display: none; /* Hide text initially */
+        font-size: 12px;
+    }
+
+    .sidebar ul li a:hover {
+        background-color: #555;
+        width: 200px; /* Expanded width on hover */
+    }
+
+    .sidebar ul li a:hover .link-text {
+        display: inline; /* Show text on hover */
+    }
+</style>
+
+<script>
+    // Select the sidebar element
+    var sidebar = document.querySelector('.sidebar');
+
+    // Add hover event listener
+    sidebar.addEventListener('mouseover', function () {
+        sidebar.style.width = '200px'; // Expanded width on hover
+    });
+    sidebar.addEventListener('mouseleave', function () {
+        sidebar.style.width = '60px'; // Collapsed width when not hovered
+    });
+</script>
